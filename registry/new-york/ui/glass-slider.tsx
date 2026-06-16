@@ -6,11 +6,12 @@ import { Glass } from "@/registry/new-york/ui/glass"
 import { cn } from "@/lib/utils"
 
 /**
- * GlassSlider — an iOS-style liquid-glass slider: a thin track with a circular
- * glass knob that refracts the track and its filled portion as it passes
- * through. A preset over [Glass](./glass): it bakes in the track, fill and a
- * magnifying glass knob. Controlled (`value` + `onValueChange`) or uncontrolled
- * (`defaultValue`); drag the knob/track or use the arrow keys.
+ * GlassSlider — an iOS-style slider: a thin track with an accent fill and a
+ * round knob. A preset over [Glass](./glass): the knob is a near-clear glass
+ * lens that gently refracts the track passing through it, with the white rim
+ * and soft drop shadow of a native iOS thumb. Controlled (`value` +
+ * `onValueChange`) or uncontrolled (`defaultValue`); drag the knob/track or use
+ * the arrow keys.
  */
 export interface GlassSliderProps
   extends Omit<
@@ -45,9 +46,9 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
       min = 0,
       max = 100,
       step = 1,
-      width = 280,
-      knobSize = 30,
-      trackHeight = 6,
+      width = 260,
+      knobSize = 24,
+      trackHeight = 8,
       disabled = false,
       trackClassName,
       fillClassName,
@@ -119,7 +120,7 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
         tabIndex={disabled ? -1 : 0}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative inline-block touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "relative inline-flex items-center touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           disabled && "opacity-50",
           className,
         )}
@@ -129,44 +130,41 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
         onPointerUp={() => (draggingRef.current = false)}
         {...props}
       >
+        {/* Track + fill (the part the knob refracts). */}
         <Glass
           width={knobSize}
           height={knobSize}
           radius="auto"
           x={x}
           y={0.5}
-          strength={0.12}
+          strength={0.05}
           chromaticAberration={0.3}
-          curvature={0.7}
+          curvature={0.85}
           depth={6}
-          glow={0.4}
-          edgeHighlight={0.7}
-          specular={1.1}
+          glow={0.12}
+          edgeHighlight={0.3}
+          specular={1}
           quality={256}
-          className="block !h-full !w-full"
-          filteredClassName="h-full w-full"
+          className="absolute inset-0 block !h-full !w-full"
+          filteredClassName="flex h-full items-center"
         >
-          {/* Refraction box is knob-tall; the thin track runs through its
-              middle so the circular knob magnifies the track + fill. */}
-          <div className="relative h-full" style={{ width }}>
+          <div
+            className={cn(
+              "relative w-full overflow-hidden rounded-full bg-muted",
+              trackClassName,
+            )}
+            style={{ height: trackHeight, width }}
+          >
             <div
-              className={cn(
-                "absolute left-0 right-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-muted",
-                trackClassName,
-              )}
-              style={{ height: trackHeight }}
-            >
-              <div
-                className={cn("absolute inset-y-0 left-0 rounded-full bg-primary", fillClassName)}
-                style={{ width: `${frac * 100}%` }}
-              />
-            </div>
+              className={cn("absolute inset-y-0 left-0 rounded-full bg-primary", fillClassName)}
+              style={{ width: `${frac * 100}%` }}
+            />
           </div>
         </Glass>
-        {/* Knob chrome: clear-glass rim + drop shadow. */}
+        {/* Knob: an iOS white thumb (the glass refraction shows through it). */}
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1/2 rounded-full bg-white/5 shadow-[0_2px_8px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.6)] ring-1 ring-white/50"
+          className="pointer-events-none absolute top-1/2 rounded-full bg-white/70 shadow-[0_1px_4px_rgba(0,0,0,0.35)] ring-1 ring-black/5 backdrop-blur-[1px] dark:bg-white/30 dark:ring-white/30"
           style={{
             width: knobSize,
             height: knobSize,
