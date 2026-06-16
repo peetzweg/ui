@@ -1,0 +1,50 @@
+import { GlassSliderDemo } from '@/registry/new-york/examples/glass-slider-demo'
+import { Preview } from './_components/Preview'
+
+# GlassSlider
+
+A slider whose handle is a [Glass](./glass) lens refracting the track and its
+filled portion — a **preset** over the Glass primitive. The handle magnifies
+whatever it sits over, so the fill bends as you drag.
+
+<Preview>
+  <GlassSliderDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/glass-slider
+```
+
+Pulls [`glass`](./glass) and its `displacement-map` lib (both
+`registryDependencies`).
+
+## Usage
+
+Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`). Drag
+the handle or track, or focus it and use the arrow keys.
+
+```tsx
+import { GlassSlider } from "@/components/ui/glass-slider"
+
+const [value, setValue] = useState(40)
+
+<GlassSlider value={value} onValueChange={setValue} min={0} max={100} step={1} />
+```
+
+Recolor the fill/groove with `fillClassName` / `trackClassName`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Controlled value. |
+| `defaultValue` | `number` | `50` | Initial value (uncontrolled). |
+| `onValueChange` | `(value: number) => void` | — | Change handler. |
+| `min` / `max` / `step` | `number` | `0` / `100` / `1` | Range and granularity. |
+| `width` | `number` | `280` | Track width in px. |
+| `knobSize` | `number` | `30` | Knob diameter (control height), px. |
+| `trackHeight` | `number` | `6` | Track thickness in px. |
+| `trackClassName` / `fillClassName` | `string` | — | Groove / fill classes. |
+| `disabled` | `boolean` | `false` | Disable interaction. |

@@ -1,0 +1,55 @@
+import { GlassSwitchDemo } from '@/registry/new-york/examples/glass-switch-demo'
+import { Preview } from './_components/Preview'
+
+# GlassSwitch
+
+A toggle whose thumb is a [Glass](./glass) lens refracting the track beneath
+it — a **preset** over the Glass primitive. It bakes in switch geometry, the
+on/off track colors and a spring-animated thumb; the lens carries the rim
+highlight and refraction while the track color shows through, magnified.
+
+<Preview>
+  <GlassSwitchDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/glass-switch
+```
+
+Pulls [`glass`](./glass) and its `displacement-map` lib (both
+`registryDependencies`), plus `motion`.
+
+## Usage
+
+Controlled (`checked` + `onCheckedChange`) or uncontrolled (`defaultChecked`).
+
+```tsx
+import { GlassSwitch } from "@/components/ui/glass-switch"
+
+const [on, setOn] = useState(false)
+
+<GlassSwitch checked={on} onCheckedChange={setOn} />
+```
+
+Recolor the track with `trackClassName` / `checkedTrackClassName`:
+
+```tsx
+<GlassSwitch checkedTrackClassName="bg-emerald-500" />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | — | Controlled state. |
+| `defaultChecked` | `boolean` | `false` | Initial state (uncontrolled). |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Change handler. |
+| `width` / `height` | `number` | `88` / `52` | Track size in px. |
+| `trackClassName` | `string` | — | Track classes when off. |
+| `checkedTrackClassName` | `string` | — | Track classes when on. |
+| `strength` | `number` | `0.2` | Refraction strength. |
+| `chromaticAberration` | `number` | `0.6` | Color split at the thumb rim. |
+| `curvature` | `number` | `0.5` | Thumb dome curvature, 0–1. |
+| `disabled` | `boolean` | — | Disable the switch. |

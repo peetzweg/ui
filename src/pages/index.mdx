@@ -22,6 +22,8 @@ pnpm dlx shadcn@latest add peetzweg/ui/time-machine#main
 Generic, domain-agnostic mechanics — you own the state union, content, and
 styling:
 
+- [**Glass**](/glass) — a lens that refracts the content it wraps via SVG `feDisplacementMap`; Apple-style liquid glass that works in Chrome, Safari and Firefox.
+- [**GlassVideo**](/glass-video) — glass lenses that refract a live, playing video on the GPU (up to 3 circles + a bar in one pass).
 - [**MorphSurface**](/morph-surface) — a surface that springs between a small trigger and a larger panel, morphing size and radius in one motion.
 - [**MultiStateButton**](/multi-state-button) — generic multi-state animated button with slot-machine label transitions.
 - [**ScrollStrip**](/scroll-strip) — horizontal filmstrip of clipped slivers; the active frame expands via a clip-path reveal.
@@ -35,6 +37,10 @@ Opinionated, domain-specific layers over a primitive. A preset bakes in a
 state union, default content, and semantics — the mechanics stay in the
 primitive, and every default remains overridable:
 
+- [**GlassSegmentedControl**](/glass-segmented-control) — a tab bar whose selection indicator is a [Glass](/glass) lens that slides to the active option, refracting its label.
+- [**GlassSlider**](/glass-slider) — a slider whose handle is a [Glass](/glass) lens refracting the track and fill.
+- [**GlassSwitch**](/glass-switch) — a toggle whose thumb is a [Glass](/glass) lens refracting the track beneath it.
+- [**GlassVideoControls**](/glass-video-controls) — video transport controls that are glass lenses refracting the footage, over [GlassVideo](/glass-video).
 - [**TimerSurface**](/timer-surface) — iOS-style sleep-timer panel over [MorphSurface](/morph-surface) and [TickTape](/tick-tape): a duration pill morphs into a scrubbable minute tape with a start button.
 - [**TransactionButton**](/transaction-button) — seven-state transaction-submission preset over [MultiStateButton](/multi-state-button).
 

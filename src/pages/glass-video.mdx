@@ -1,0 +1,79 @@
+import { GlassVideoDemo } from '@/registry/new-york/examples/glass-video-demo'
+import { Preview } from './_components/Preview'
+
+# GlassVideo
+
+Glass lenses that refract a **live, playing video** — on the GPU. SVG filters
+can't refract live video reliably (Safari especially), so this primitive uses
+a WebGL shader: it uploads each video frame to a texture and displaces it with
+the same kind of map the [Glass](./glass) primitive bakes. A single pass
+refracts up to **three circular lenses + one bar** at once — enough for a full
+set of transport controls.
+
+The component owns the canvas and the per-frame draw; **you own the video
+source and the lens layout**. Move your pointer to drag the lens (the source
+here is an animated canvas, so the demo needs no network):
+
+<Preview className="!p-0 overflow-hidden">
+  <GlassVideoDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/glass-video
+```
+
+Pulls the [`glass-webgl`](https://github.com/peetzweg/ui/blob/main/registry/new-york/lib/glass-webgl.ts)
+and [`displacement-map`](https://github.com/peetzweg/ui/blob/main/registry/new-york/lib/displacement-map.ts)
+lib items.
+
+## Usage
+
+Pass a `src` (an internal muted/looping `<video>` is created) or a `sourceRef`
+to a `<video>`/`<canvas>` you drive yourself. Lenses are positioned by their
+**center** in CSS px relative to the box.
+
+```tsx
+import { GlassVideo } from "@/components/ui/glass-video"
+
+<GlassVideo
+  src="/clip.mp4"
+  className="aspect-video w-full"
+  lenses={[
+    { shape: "circle", x: 200, y: 160, radius: 36 },
+    { shape: "rect", x: 200, y: 230, width: 240, height: 10, radius: 5 },
+  ]}
+/>
+```
+
+Cross-origin video must be CORS-enabled or the GPU upload taints; in that case
+the canvas hides and the raw video shows through.
+
+## Adaptive specular
+
+The shader blends an additive highlight (over dark footage) with a
+multiplicative one (over bright footage) by the sampled luminance, so the rim
+reads correctly whatever is playing underneath. Tune the crossover with
+`specLumaLow` / `specLumaHigh` and the pull-to-mid-gray with
+`adaptiveBrightness`.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | Video URL (internal muted/looping/inline `<video>`). |
+| `sourceRef` | `RefObject<HTMLVideoElement \| HTMLCanvasElement>` | — | Drive your own source instead of `src`. |
+| `lenses` | `GlassVideoLens[]` | — | ≤ 3 circles + 1 rect, positioned by center (px). |
+| `strength` | `number` | `0.12` | Displacement strength (fraction of the lens box). |
+| `chromaticAberration` | `number` | `0.4` | Per-channel color split. |
+| `blur` | `number` | `0.5` | Refraction blur, px. |
+| `depth` | `number` | `8` | Refracting edge-band width, px. |
+| `curvature` | `number` | `0.5` | Per-circle dome bulge, 0–1. |
+| `specular` | `number` | `1` | Master specular intensity. |
+| `adaptiveBrightness` | `number` | `0.18` | Pull toward mid-gray, 0–~0.5. |
+| `specLumaLow` / `specLumaHigh` | `number` | `0.3` / `0.7` | Additive↔multiplicative crossover. |
+| `glow` / `glowSpread` / `glowExponent` | `number` | `0.5` / `0.5` / `1.5` | Inner glow. |
+| `edgeHighlight` / `edgeWidth` / `edgeExponent` | `number` | `0.7` / `2` / `1.5` | Rim highlight. |
+| `specularAngle` | `number` | `45` | Specular light direction, degrees. |
+| `paused` | `boolean` | `false` | Pause the internal `<video>` (with `src`). |
