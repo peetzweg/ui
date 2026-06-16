@@ -6,12 +6,11 @@ import { Glass } from "@/registry/new-york/ui/glass"
 import { cn } from "@/lib/utils"
 
 /**
- * GlassSlider — an iOS-style slider: a thin track with an accent fill and a
- * round knob. A preset over [Glass](./glass): the knob is a near-clear glass
- * lens that gently refracts the track passing through it, with the white rim
- * and soft drop shadow of a native iOS thumb. Controlled (`value` +
- * `onValueChange`) or uncontrolled (`defaultValue`); drag the knob/track or use
- * the arrow keys.
+ * GlassSlider — a slider whose handle is a [Glass](./glass) lens refracting the
+ * track and its filled portion. A preset over the Glass primitive: it bakes in
+ * track geometry, the fill, and a glass handle that magnifies whatever it sits
+ * over. Controlled (`value` + `onValueChange`) or uncontrolled
+ * (`defaultValue`); drag the handle/track or use the arrow keys.
  */
 export interface GlassSliderProps
   extends Omit<
@@ -26,10 +25,8 @@ export interface GlassSliderProps
   step?: number
   /** Track width in px. */
   width?: number
-  /** Knob diameter in px (the control's height). */
-  knobSize?: number
-  /** Track thickness in px. */
-  trackHeight?: number
+  /** Track height in px (the handle matches it). */
+  height?: number
   disabled?: boolean
   /** Track classes (the unfilled groove). */
   trackClassName?: string
@@ -46,9 +43,8 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
       min = 0,
       max = 100,
       step = 1,
-      width = 260,
-      knobSize = 24,
-      trackHeight = 8,
+      width = 280,
+      height = 26,
       disabled = false,
       trackClassName,
       fillClassName,
@@ -61,13 +57,14 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
     const [internal, setInternal] = React.useState(defaultValue)
     const value = clampVal(isControlled ? (valueProp as number) : internal, min, max)
 
-    const half = knobSize / 2
-    const rootRef = React.useRef<HTMLDivElement | null>(null)
+    const handleW = Math.round(height * 1.9)
+    const handleHalf = handleW / 2
+    const trackRef = React.useRef<HTMLDivElement | null>(null)
     const draggingRef = React.useRef(false)
 
     const frac = (value - min) / (max - min || 1)
-    const xMin = half / width
-    const xMax = 1 - half / width
+    const xMin = handleHalf / width
+    const xMax = 1 - handleHalf / width
     const x = xMin + frac * (xMax - xMin)
 
     const commit = (next: number) => {
@@ -77,10 +74,10 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
     }
 
     const fromClientX = (clientX: number) => {
-      const rect = rootRef.current?.getBoundingClientRect()
+      const rect = trackRef.current?.getBoundingClientRect()
       if (!rect) return value
-      const px = Math.max(half, Math.min(rect.width - half, clientX - rect.left))
-      const f = (px - half) / (rect.width - 2 * half || 1)
+      const px = Math.max(handleHalf, Math.min(rect.width - handleHalf, clientX - rect.left))
+      const f = (px - handleHalf) / (rect.width - 2 * handleHalf || 1)
       return min + f * (max - min)
     }
 
@@ -107,11 +104,7 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
 
     return (
       <div
-        ref={(node) => {
-          rootRef.current = node
-          if (typeof ref === "function") ref(node)
-          else if (ref) ref.current = node
-        }}
+        ref={ref}
         role="slider"
         aria-valuemin={min}
         aria-valuemax={max}
@@ -120,40 +113,40 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
         tabIndex={disabled ? -1 : 0}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative inline-flex items-center touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "relative inline-block touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           disabled && "opacity-50",
           className,
         )}
-        style={{ width, height: knobSize }}
+        style={{ width, height }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={() => (draggingRef.current = false)}
         {...props}
       >
-        {/* Track + fill (the part the knob refracts). */}
         <Glass
-          width={knobSize}
-          height={knobSize}
+          width={handleW}
+          height={height}
           radius="auto"
           x={x}
           y={0.5}
-          strength={0.05}
-          chromaticAberration={0.3}
-          curvature={0.85}
-          depth={6}
-          glow={0.12}
-          edgeHighlight={0.3}
+          strength={0.06}
+          chromaticAberration={0.15}
+          curvature={0.2}
+          depth={3}
+          glow={0.3}
+          edgeHighlight={0.5}
           specular={1}
           quality={256}
-          className="absolute inset-0 block !h-full !w-full"
-          filteredClassName="flex h-full items-center"
+          className="block !h-full !w-full"
+          filteredClassName="h-full w-full"
         >
           <div
+            ref={trackRef}
             className={cn(
-              "relative w-full overflow-hidden rounded-full bg-muted",
+              "relative h-full overflow-hidden rounded-full bg-muted",
               trackClassName,
             )}
-            style={{ height: trackHeight, width }}
+            style={{ width }}
           >
             <div
               className={cn("absolute inset-y-0 left-0 rounded-full bg-primary", fillClassName)}
@@ -161,14 +154,14 @@ export const GlassSlider = React.forwardRef<HTMLDivElement, GlassSliderProps>(
             />
           </div>
         </Glass>
-        {/* Knob: an iOS white thumb (the glass refraction shows through it). */}
+        {/* Handle chrome: a ring grounding the lens as a physical knob. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1/2 rounded-full bg-white/70 shadow-[0_1px_4px_rgba(0,0,0,0.35)] ring-1 ring-black/5 backdrop-blur-[1px] dark:bg-white/30 dark:ring-white/30"
+          className="pointer-events-none absolute top-1/2 rounded-full shadow-sm ring-1 ring-white/40"
           style={{
-            width: knobSize,
-            height: knobSize,
-            left: x * width - half,
+            width: handleW,
+            height,
+            left: x * width - handleHalf,
             transform: "translateY(-50%)",
           }}
         />
