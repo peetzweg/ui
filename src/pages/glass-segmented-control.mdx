@@ -1,0 +1,53 @@
+import { GlassSegmentedControlDemo } from '@/registry/new-york/examples/glass-segmented-control-demo'
+import { Preview } from './_components/Preview'
+
+# GlassSegmentedControl
+
+A tab bar whose selection indicator is a [Glass](./glass) lens that **slides to
+the active option, refracting its label** — a **preset** over the Glass
+primitive. The selector springs between segments and magnifies the option it
+lands on.
+
+<Preview>
+  <GlassSegmentedControlDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/glass-segmented-control
+```
+
+Pulls [`glass`](./glass) and its `displacement-map` lib (both
+`registryDependencies`), plus `motion`.
+
+## Usage
+
+Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`).
+
+```tsx
+import { GlassSegmentedControl } from "@/components/ui/glass-segmented-control"
+
+const [value, setValue] = useState("day")
+
+<GlassSegmentedControl
+  value={value}
+  onValueChange={setValue}
+  options={[
+    { value: "day", label: "Day" },
+    { value: "week", label: "Week" },
+    { value: "month", label: "Month" },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `{ value: string; label: ReactNode }[]` | — | The segments. |
+| `value` | `string` | — | Controlled active value. |
+| `defaultValue` | `string` | first option | Initial value (uncontrolled). |
+| `onValueChange` | `(value: string) => void` | — | Change handler. |
+| `segmentWidth` | `number` | `104` | Width of each segment in px. |
+| `height` | `number` | `52` | Control height in px. |

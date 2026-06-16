@@ -1,0 +1,52 @@
+import { GlassVideoControlsDemo } from '@/registry/new-york/examples/glass-video-controls-demo'
+import { Preview } from './_components/Preview'
+
+# GlassVideoControls
+
+A video player whose transport controls **are glass lenses refracting the
+footage** behind them — a **preset** over [GlassVideo](./glass-video). It owns
+the `<video>`, lays out three circular lenses (skip-back / play-pause /
+skip-forward) plus a rounded-rect scrub-bar lens, draws icons over them, and
+shrinks each control on press.
+
+<Preview>
+  <GlassVideoControlsDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/glass-video-controls
+```
+
+Pulls [`glass-video`](./glass-video) and its `glass-webgl` + `displacement-map`
+libs, plus `lucide-react`.
+
+## Usage
+
+```tsx
+import { GlassVideoControls } from "@/components/ui/glass-video-controls"
+
+<GlassVideoControls src="/clip.mp4" autoPlay />
+```
+
+The `src` must be same-origin or CORS-enabled — the controls refract the video
+through a WebGL texture, and a cross-origin clip without CORS headers taints
+the upload (the controls then fall back to the plain video).
+
+You can also refract a source you own with `sourceRef` (a `<canvas>` or
+`<video>`). With a non-video source the controls run a synthetic timeline of
+`duration` seconds so play / pause / scrub still work, and `onPlayingChange`
+lets you pause your own animation in sync — that's how the demo above drives a
+grid canvas with no network.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | Video URL (same-origin or CORS-enabled). |
+| `sourceRef` | `RefObject<HTMLVideoElement \| HTMLCanvasElement>` | — | Refract a source you own instead of `src`. |
+| `duration` | `number` | `30` | Synthetic-timeline length (s) when there's no real video. |
+| `skipSeconds` | `number` | `10` | Seconds the skip buttons jump. |
+| `autoPlay` | `boolean` | `false` | Start playing on mount. |
+| `onPlayingChange` | `(playing: boolean) => void` | — | Fires when play state flips. |

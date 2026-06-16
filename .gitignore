@@ -44,3 +44,8 @@ yarn-error.log*
 
 # Scratch media files
 *.mp4
+
+# Local reverse-engineering artifacts (not part of the registry)
+.scratch/
+chromesave/
+liquid-glass-web-react/

@@ -20,6 +20,8 @@ export default defineConfig({
     {
       text: "Primitives",
       items: [
+        { text: "Glass", link: "/glass" },
+        { text: "GlassVideo", link: "/glass-video" },
         { text: "MorphSurface", link: "/morph-surface" },
         { text: "MultiStateButton", link: "/multi-state-button" },
         { text: "ScrollStrip", link: "/scroll-strip" },
@@ -32,6 +34,10 @@ export default defineConfig({
       // Opinionated, domain-specific presets over the primitives above.
       text: "Presets",
       items: [
+        { text: "GlassSegmentedControl", link: "/glass-segmented-control" },
+        { text: "GlassSlider", link: "/glass-slider" },
+        { text: "GlassSwitch", link: "/glass-switch" },
+        { text: "GlassVideoControls", link: "/glass-video-controls" },
         { text: "TimerSurface", link: "/timer-surface" },
         { text: "TransactionButton", link: "/transaction-button" },
       ],

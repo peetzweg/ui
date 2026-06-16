@@ -159,6 +159,112 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "displacement-map",
+      "type": "registry:lib",
+      "title": "displacement-map",
+      "description": "Signed-distance-field displacement-map generator for the Glass family. Builds a rounded-rect lens map (R/G = bend, B = specular, A = lens shape) with erf edge falloff, spherical dome curvature, splay and a baked specular highlight; four-fold symmetry for speed. Pure (worker-friendly) plus a canvas-backed PNG renderer.",
+      "files": [
+        {
+          "path": "registry/new-york/lib/displacement-map.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "glass-webgl",
+      "type": "registry:lib",
+      "title": "glass-webgl",
+      "description": "WebGL refraction engine for GlassVideo: ported vertex / 2-pass-blur / lens shaders, a multi-region combined-map generator (up to 3 circles + 1 rounded-rect bar) and a renderer that uploads a video/canvas frame and refracts it with adaptive luma-based specular.",
+      "registryDependencies": ["displacement-map"],
+      "files": [
+        {
+          "path": "registry/new-york/lib/glass-webgl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "glass",
+      "type": "registry:ui",
+      "title": "Glass",
+      "description": "A lens that refracts the content it wraps via SVG feDisplacementMap — Apple-style liquid glass that works in Chrome, Safari and Firefox (no backdrop-filter). Headless: generates a rounded-rect displacement map and drives the filter; you own the refracted content. Chromatic aberration, dome curvature, specular, blur; controlled/uncontrolled draggable lens; objectBoundingBox units with iOS + Safari handling.",
+      "registryDependencies": ["displacement-map"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-video",
+      "type": "registry:ui",
+      "title": "GlassVideo",
+      "description": "Glass lenses that refract a live, playing video on the GPU (where SVG filters can't). WebGL shader samples a displacement map and bends the video texture; one pass refracts up to 3 circular lenses + 1 bar with adaptive luma-based specular. Headless: you own the video source and lens layout.",
+      "registryDependencies": ["glass-webgl"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass-video.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-switch",
+      "type": "registry:ui",
+      "title": "GlassSwitch",
+      "description": "A toggle whose thumb is a Glass lens refracting the track beneath it. Preset over Glass: bakes in switch geometry, on/off track colors and a spring-animated thumb. Controlled or uncontrolled.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["glass"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-video-controls",
+      "type": "registry:ui",
+      "title": "GlassVideoControls",
+      "description": "A video player whose transport controls are glass lenses refracting the footage. Preset over GlassVideo: owns the video, lays out skip-back / play-pause / skip-forward circles + a scrub-bar lens, draws icons and shrinks each control on press.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["glass-video"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass-video-controls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-slider",
+      "type": "registry:ui",
+      "title": "GlassSlider",
+      "description": "A slider whose handle is a Glass lens refracting the track and its filled portion. Preset over Glass: bakes in the track, fill and a magnifying glass handle. Controlled or uncontrolled, with drag and keyboard support.",
+      "registryDependencies": ["glass"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-segmented-control",
+      "type": "registry:ui",
+      "title": "GlassSegmentedControl",
+      "description": "A tab bar whose selection indicator is a Glass lens that slides to the active option, refracting its label. Preset over Glass: bakes in the segmented-row layout and a spring-animated glass selector. Controlled or uncontrolled.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["glass"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/glass-segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
