@@ -159,6 +159,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "iOS-style segmented tab bar: a rounded pill of chips with a dark thumb that springs to the active option. Overflowing chips scroll behind mask edge-fades with auto-centering; a changed option set morphs the pill's width via a layout animation instead of replacing the bar. Number keys 1-9 jump to options (scoped per instance by default). Controlled or uncontrolled; you own chip content and the pill's look.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
