@@ -1,0 +1,104 @@
+import { SegmentedControlDemo } from '@/registry/new-york/examples/segmented-control-demo'
+import { SegmentedControlFloatingDemo } from '@/registry/new-york/examples/segmented-control-floating-demo'
+import { SegmentedControlMorphDemo } from '@/registry/new-york/examples/segmented-control-morph-demo'
+import { Preview } from './_components/Preview'
+
+# SegmentedControl
+
+An iOS-style segmented tab bar: one long pill with a dark thumb that springs
+to the active chip. When the chips overflow, the row scrolls, the selected
+chip auto-centres, and a mask fades whichever edge still hides chips — so the
+same control works as a tight desktop segmented picker and as a full-width
+mobile tab bar. The component owns **the mechanics** — thumb geometry,
+scroll, edge fades, width morphs, number-key hotkeys. **You own chip content**
+(`label`, optionally a render function of `{ active }`) and the pill's look
+via `className`; it doesn't position itself.
+
+Click a chip and the thumb slides over; hover the control and the number keys
+1–4 jump straight to an option:
+
+<Preview>
+  <SegmentedControlDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add peetzweg/ui/segmented-control
+```
+
+Depends only on `motion`.
+
+## Usage
+
+```tsx
+import { SegmentedControl } from "@/components/ui/segmented-control"
+
+const [range, setRange] = React.useState("day")
+
+<SegmentedControl
+  options={[
+    { value: "day", label: "Day" },
+    { value: "week", label: "Week" },
+    { value: "month", label: "Month" },
+  ]}
+  value={range}
+  onValueChange={setRange}
+/>
+```
+
+Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`,
+falling back to the first option).
+
+## Floating tab bar
+
+The control clips its chips into a horizontal scroll instead of squashing
+them, so it survives any width you pin it to. Give it a `fixed` (here:
+`absolute`) bottom placement and a `shadow-lg` and it becomes the floating
+mobile tab bar it was extracted from — scroll the chips and the mask fades
+mark whichever edge still hides options:
+
+<Preview>
+  <SegmentedControlFloatingDemo />
+</Preview>
+
+```tsx
+<div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+  <SegmentedControl options={metrics} value={metric} onValueChange={setMetric} className="shadow-lg" />
+</div>
+```
+
+For a single app-level bar like this, `hotkeys="global"` makes the number
+keys work from anywhere on the page (the default `"scoped"` only listens
+while the control is hovered or focused, so several instances can coexist).
+
+## Morphing option sets
+
+When the option set changes between renders — a chip only exists on some
+routes, say — the pill **morphs its width** and the surviving chips reflow
+via a layout animation instead of the bar being replaced:
+
+<Preview>
+  <SegmentedControlMorphDemo />
+</Preview>
+
+```tsx
+const options = TABS[source] // a different set per source
+<SegmentedControl options={options} value={value} onValueChange={setTab} />
+```
+
+## Props
+
+| Prop            | Type                                                          | Default        | Description                                                                     |
+| --------------- | ------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------- |
+| `options`       | `readonly { value: T; label: ReactNode \| (({ active }) => ReactNode) }[]` | —              | The chips, in order. A changed set morphs the pill instead of replacing it.     |
+| `value`         | `T`                                                           | —              | Selected value (controlled).                                                     |
+| `defaultValue`  | `T`                                                           | first option   | Initial value (uncontrolled).                                                    |
+| `onValueChange` | `(value: T) => void`                                          | —              | Fires with the chip's value on click / hotkey.                                   |
+| `hotkeys`       | `"scoped" \| "global" \| "off"`                               | `"scoped"`     | Number keys 1–9 jump to the Nth option; scoped = only while hovered/focused.     |
+| `fadeWidth`     | `number`                                                      | `40`           | Width (px) of the edge fade marking scrolled-away chips.                         |
+| `spring`        | `{ stiffness?; damping?; mass? }`                             | `{ stiffness: 500, damping: 40 }` | Spring for the thumb slide and the width morph.               |
+| `className`     | `string`                                                      | —              | Classes on the pill — add your shadow, border, background here.                  |
+
+Respects `prefers-reduced-motion`: the thumb and morphs snap and the
+centre-scroll jumps instead of gliding.
