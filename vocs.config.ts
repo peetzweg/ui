@@ -1,16 +1,15 @@
 import { defineConfig } from "vocs/config"
 
-// Project site is served at peetzweg.github.io/ui, so assets need the "/ui"
-// prefix in CI. Locally everything is served from the root.
-const base = process.env.GITHUB_ACTIONS === "true" ? "/ui" : ""
-
 export default defineConfig({
   title: "peetzweg/ui",
   description:
     "A shadcn-compatible registry of animated, motion-based UI primitives.",
-  basePath: base || "/",
-  // Vocs injects <link rel="icon"> from this raw href, so prefix the base.
-  iconUrl: `${base}/favicon.svg`,
+  // This GitHub Pages project is served from its custom domain, not from the
+  // repository path (`peetzweg.github.io/ui`). Keep all generated URLs rooted
+  // at the domain so assets and internal navigation work in production.
+  basePath: "/",
+  baseUrl: "https://ui.peetzweg.com",
+  iconUrl: "/favicon.svg",
   // Emit a fully static site for GitHub Pages.
   renderStrategy: "full-static",
   topNav: [{ text: "GitHub", link: "https://github.com/peetzweg/ui" }],
