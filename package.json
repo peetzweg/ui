@@ -13,12 +13,12 @@
     "registry:validate": "pnpm dlx shadcn@latest registry validate"
   },
   "dependencies": {
-    "@radix-ui/react-label": "^2.1.7",
-    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-label": "^2.1.11",
+    "@radix-ui/react-slot": "^1.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.487.0",
-    "motion": "^12.38.0",
+    "motion": "^12.42.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "tailwind-merge": "^3.3.1",
@@ -33,9 +33,9 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "tailwindcss": "^4.1.11",
+    "tailwindcss": "^4.3.2",
     "typescript": "^5.9.2",
-    "typescript-eslint": "^8.20.0",
+    "typescript-eslint": "^8.63.0",
     "vite": "^8.0.16",
     "vocs": "^2.0.10",
     "waku": "^1.0.0-beta.0"
